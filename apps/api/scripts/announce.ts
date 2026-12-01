@@ -33,7 +33,7 @@ export function render(email: string) {
     "",
     "We'll send you a sign-in code. That's it.",
     "",
-    "Baskets of US stocks around one idea, from $5.",
+    "Baskets of US stocks, on Base.",
     "",
     "See you inside,",
     "Snehaa",
@@ -47,7 +47,7 @@ export function render(email: string) {
 <p style="margin:0 0 16px">You joined the Alloy waitlist. Alloy is live now, and you're in.</p>
 <p style="margin:24px 0"><a href="${SIGN_IN}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#E39B6E;color:#141212;font-weight:600;text-decoration:none">Sign in to Alloy &rarr;</a></p>
 <p style="margin:0 0 16px">Use this email: <strong style="color:#141212;text-decoration:none">${e}</strong>. We'll send you a sign-in code. That's it.</p>
-<p style="margin:0 0 16px;color:#5c5856">Baskets of US stocks around one idea, from $5.</p>
+<p style="margin:0 0 16px;color:#5c5856">Baskets of US stocks, on Base.</p>
 <p style="margin:0">See you inside,<br>Snehaa<br>Alloy</p>
 </div></body></html>`;
   return { subject: SUBJECT, text, html };
