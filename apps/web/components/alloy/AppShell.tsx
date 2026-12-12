@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { Activity, Compass, PieChart, User, X } from "lucide-react";
+import { Activity, Compass, PieChart, Trophy, User, X } from "lucide-react";
 import { useWallet } from "@/lib/hooks/use-wallet";
 import { StatusProvider, StatusStrip } from "./status";
 import { BrandMark, SiteFooter } from "./v5/parts";
@@ -15,6 +15,7 @@ const TABS = [
   { href: "/explore", label: "Explore", icon: Compass, match: (p: string) => p.startsWith("/explore") || p.startsWith("/b/") },
   { href: "/portfolio", label: "Portfolio", icon: PieChart, match: (p: string) => p.startsWith("/portfolio") },
   { href: "/activity", label: "Activity", icon: Activity, match: (p: string) => p.startsWith("/activity") },
+  { href: "/points", label: "Points", icon: Trophy, match: (p: string) => p.startsWith("/points") },
   { href: "/me", label: "Me", icon: User, match: (p: string) => p.startsWith("/me") || p.startsWith("/create") },
 ];
 
@@ -24,6 +25,7 @@ const LINKS = [
   { href: "/portfolio", label: "Portfolio", match: (p: string) => p.startsWith("/portfolio") },
   { href: "/activity", label: "Activity", match: (p: string) => p.startsWith("/activity") },
   { href: "/create", label: "Create", match: (p: string) => p.startsWith("/create") || p.startsWith("/me") },
+  { href: "/points", label: "Points", match: (p: string) => p.startsWith("/points") },
 ];
 
 /** Nav turns solid once the page scrolls (landing: once the scroll story is over). */

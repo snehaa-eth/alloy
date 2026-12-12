@@ -333,10 +333,10 @@ export function Story({ b, moves }: { b: LBasket; moves: StoryMoves | null }) {
           <h1 className="a-display text-[clamp(44px,5.6vw,84px)] leading-[1.02] tracking-[-0.025em]">
             Stocks, <em className="a-acc">alloyed.</em>
           </h1>
-          <p className="mt-3 font-display text-[clamp(15px,1.25vw,18px)] font-light text-mute md:mt-[18px]">Baskets of US stocks around one idea. From $5.</p>
+          <p className="mt-3 font-display text-[clamp(15px,1.25vw,18px)] font-light text-mute md:mt-[18px]">Baskets of US stocks around one idea.</p>
           <div className="mt-[22px] flex justify-center gap-2.5 md:mt-[30px]">
             <Link href={`/b/${b.address}?buy=5`} className="a-btn a-btn--buy a-btn--lg">
-              Start with $5
+              Start investing
             </Link>
             <Link href="/explore" className="a-btn a-btn--line a-btn--lg">
               Explore baskets

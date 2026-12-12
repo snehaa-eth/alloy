@@ -18,7 +18,7 @@ export function Landing({ data }: { data: LandingData }) {
           <h1 className="a-display text-[clamp(44px,5.6vw,84px)] leading-[1.02]">
             Stocks, <em className="a-acc">alloyed.</em>
           </h1>
-          <p className="mt-4 font-display font-light text-mute">Baskets of US stocks around one idea. From $5.</p>
+          <p className="mt-4 font-display font-light text-mute">Baskets of US stocks around one idea.</p>
           <Link href="/explore" className="a-btn a-btn--line a-btn--lg mt-8">
             Explore baskets
           </Link>

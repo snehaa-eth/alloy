@@ -347,7 +347,7 @@ export function BasketScreen({
               </button>
             )}
             <button type="button" className="a-btn a-btn--buy a-btn--lg !h-12" onClick={() => openSheet("buy", buyAmount)}>
-              {holding ? "Buy more" : "Buy from $5"}
+              {holding ? "Buy more" : "Copy this basket"}
             </button>
           </div>
         </div>

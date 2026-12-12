@@ -155,7 +155,7 @@ export const ExploreCard = forwardRef<HTMLElement, { b: ExBasket; i: number; cli
           </div>
         )}
         <Link href={`/b/${b.address}?buy=25`} className="a-btn a-btn--buy a-btn--sm relative z-[2] ml-auto self-center">
-          Buy from $5
+          Copy this basket
         </Link>
       </div>
     </article>

@@ -117,7 +117,7 @@ export function CreatorScreen({ items }: { items: LoadedBasket[] }) {
             )}
           </button>
           <Link href={`/b/${top.v.basket.address}?buy=5`} className="a-btn a-btn--buy a-btn--lg">
-            Buy from $5
+            Copy this basket
           </Link>
         </div>
       </header>
@@ -263,7 +263,7 @@ function Card({ x, i, tag }: { x: LoadedBasket; i: number; tag?: string }) {
             <b className={`num text-[15px] font-medium ${hasRet ? signCls(v.sinceBps) : "text-mute"}`}>{hasRet ? pctText(v.sinceBps) : "New"}</b>
           </span>
           <Link href={`/b/${b.address}?buy=5`} className="a-btn a-btn--buy a-btn--sm">
-            Buy from $5
+            Copy this basket
           </Link>
         </div>
       </article>

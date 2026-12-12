@@ -176,7 +176,7 @@ export function PortfolioScreen({ items }: { items: LoadedBasket[] }) {
               <p>Pick a basket you believe in. Whatever you put in shows up here as metal.</p>
               <div className="pf-empty__cta">
                 <Link href="/explore" className="a-btn a-btn--buy a-btn--lg" onPointerEnter={() => setCtaHover(true)} onPointerLeave={() => setCtaHover(false)}>
-                  Pour your first $5
+                  Copy your first basket
                 </Link>
                 <Link href="/explore" className="a-btn a-btn--line a-btn--lg">
                   Explore baskets

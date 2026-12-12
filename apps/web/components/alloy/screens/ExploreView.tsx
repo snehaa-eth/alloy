@@ -119,7 +119,7 @@ export function ExploreView({ items }: { items: ExBasket[] }) {
             Find a story worth <em>owning.</em>
           </WordReveal>
           <Rise as="p" className="a-lede mt-4" delay={300}>
-            Baskets of US stocks, built by people you can follow. From $5.
+            Baskets of US stocks, built by people you can follow. Copy one in a tap.
           </Rise>
         </div>
         <Rise className="hidden gap-10 pb-1.5 md:flex" delay={450}>

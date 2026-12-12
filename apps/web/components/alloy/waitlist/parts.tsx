@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 export const X_URL = "https://x.com/alloy_fi";
 const shareUrl = (position: number | null) =>
   `https://x.com/intent/post?text=${encodeURIComponent(passCaption(position))}&url=${encodeURIComponent(passLink(position))}`;
-export const SUBLINE = "Baskets of US stocks around one idea, from $5, built by creators you follow. Real money on Base is coming. Get in first.";
+export const SUBLINE = "Baskets of US stocks around one idea, built by creators you follow. Real money on Base is coming. Get in first.";
 export const FACTS = ["From $5", "1% a year, nothing else", "Sell anytime"];
 /** Show the public counter only once the list is big enough to be a signal, not a weakness. */
 const MIN_PUBLIC_COUNT = 100;
@@ -179,7 +179,7 @@ function Note({ err, className, extra }: { err: { msg: string } | null; classNam
 }
 
 const passCaption = (position: number | null) =>
-  `${position ? `Pass #${String(position).padStart(4, "0")}` : "I'm on the list"} for @alloy_fi. Baskets of US stocks around one idea, from $5.`;
+  `${position ? `Pass #${String(position).padStart(4, "0")}` : "I'm on the list"} for @alloy_fi. Baskets of US stocks around one idea.`;
 const passLink = (position: number | null) => (position ? `https://alloyfi.vercel.app/waitlist/pass/${position}` : "https://alloyfi.vercel.app/waitlist");
 
 /** X's mark (lucide has none). */

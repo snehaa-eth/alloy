@@ -64,7 +64,7 @@ const KNOWN_CREATION: Record<string, { block: bigint; t: number }> = {
 };
 
 /** Known creators -> display identity. Unknown creators show a short address. */
-const KNOWN_CREATORS: Record<string, { handle: string; displayName: string }> = {
+export const KNOWN_CREATORS: Record<string, { handle: string; displayName: string }> = {
   "0xcbe600349ce4cf89842bc371e4a4062140cdcccd": { handle: "alloy_fi", displayName: "Alloy" },
   // Fictional testnet creators (packages/contracts/deployments/creators.84532.json).
   "0x0275d483000a0cf86792f3e529c5913e485e3fc2": { handle: "meera_invests", displayName: "Meera R." },
@@ -473,7 +473,7 @@ const LOG_SCAN_BUDGET_MS = 12_000;
  * fixed start keeps one shared log cache per basket and skips the getCode bisection; Blockscout serves the
  * old range in one call, so the extra blocks cost nothing.
  */
-function scanStart(chainId: SupportedChainId): bigint {
+export function scanStart(chainId: SupportedChainId): bigint {
   return getDeployment(chainId).deployedAtBlock;
 }
 
@@ -610,7 +610,7 @@ async function blockTime(chainId: SupportedChainId, client: PublicClient, blockN
 }
 
 /** Protocol treasury (fee-share recipient), from the factory; null if unreadable. */
-async function readTreasury(chainId: SupportedChainId, client: PublicClient): Promise<string | null> {
+export async function readTreasury(chainId: SupportedChainId, client: PublicClient): Promise<string | null> {
   const known = (getDeployment(chainId) as { treasury?: string }).treasury;
   if (known) return known;
   return memo(`treasury:${chainId}`, 10 * 60_000, () =>

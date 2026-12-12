@@ -311,7 +311,7 @@ export function SellFlow({
             </div>
           </div>
           <div className="tr-left">
-            {heldCount ? `${heldCount} of ${b.components.length} are held for you. Claim them from your portfolio.` : all ? "You can buy back in anytime from $5." : "The rest keeps following the basket."}
+            {heldCount ? `${heldCount} of ${b.components.length} are held for you. Claim them from your portfolio.` : all ? "You can buy back in anytime." : "The rest keeps following the basket."}
           </div>
           <div className="tr-acts" style={{ marginTop: 26 }}>
             <button
