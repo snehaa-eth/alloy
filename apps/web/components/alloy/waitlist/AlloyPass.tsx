@@ -18,7 +18,7 @@ export function maskEmail(email: string) {
 }
 
 /** The basket ring (40/25/20/15) as a stamped metal seal: crisp vector, brushed-steel stroke, copper core. */
-function PassSeal() {
+export function PassSeal() {
   return (
     <svg viewBox="0 0 120 120" className="h-full w-full">
       <defs>
@@ -51,9 +51,33 @@ function PassSeal() {
   );
 }
 
-export function AlloyPass({ position, holder, art, className }: { position: number | null; holder: string; art?: ReactNode; className?: string }) {
+export function AlloyPass({
+  position,
+  holder,
+  art,
+  className,
+  pill = "Early pass",
+  numLabel = "No.",
+  numText,
+  holderLabel = "Holder",
+  aside,
+  label,
+}: {
+  position: number | null;
+  holder: string;
+  art?: ReactNode;
+  className?: string;
+  /** Overrides for other passes (e.g. the Season 0 points card). */
+  pill?: string;
+  numLabel?: string;
+  numText?: string;
+  holderLabel?: string;
+  /** Replaces the "Issued" column. */
+  aside?: { label: string; value: ReactNode };
+  label?: string;
+}) {
   const card = useRef<HTMLDivElement>(null);
-  const num = position ? String(position).padStart(4, "0") : "····";
+  const num = numText ?? (position ? String(position).padStart(4, "0") : "····");
   const month = new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" }).toUpperCase();
 
   function move(e: PointerEvent<HTMLDivElement>) {
@@ -80,7 +104,7 @@ export function AlloyPass({ position, holder, art, className }: { position: numb
 
   return (
     <div className={cn("wl-pass-stage", className)} onPointerMove={move} onPointerLeave={leave}>
-      <div ref={card} className="wl-pass" data-testid="alloy-pass" aria-label={position ? `Alloy early pass number ${position}` : "Alloy early pass"} role="img">
+      <div ref={card} className="wl-pass" data-testid="alloy-pass" aria-label={label ?? (position ? `Alloy early pass number ${position}` : "Alloy early pass")} role="img">
         <div className="wl-pass__sheen" aria-hidden />
         <div className="wl-pass__art" aria-hidden>
           {art ?? <PassSeal />}
@@ -90,19 +114,25 @@ export function AlloyPass({ position, holder, art, className }: { position: numb
             <RingMark size={20} />
             ALLOY
           </span>
-          <span className="wl-pass__pill">Early pass</span>
+          <span className="wl-pass__pill">{pill}</span>
         </div>
 
         <div className="relative mt-auto">
-          <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.28em] text-dim">No.</div>
+          <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.28em] text-dim">{numLabel}</div>
           <div className="wl-pass__num font-display leading-none">{num}</div>
         </div>
 
         <div className="relative mt-4 flex items-end justify-between gap-4 border-t border-dashed border-[rgba(243,241,238,0.14)] pt-3.5">
           <div className="min-w-0">
-            <div className="font-mono text-[9.5px] uppercase tracking-[0.28em] text-dim">Holder</div>
+            <div className="font-mono text-[9.5px] uppercase tracking-[0.28em] text-dim">{holderLabel}</div>
             <div className="mt-1 truncate font-mono text-[12.5px] text-ink">{holder || "Early member"}</div>
           </div>
+          {aside ? (
+            <div className="shrink-0 text-right">
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.28em] text-dim">{aside.label}</div>
+              <div className="mt-1 font-mono text-[12.5px] text-ink">{aside.value}</div>
+            </div>
+          ) : (
           <div className="shrink-0 text-right">
             <div className="font-mono text-[9.5px] uppercase tracking-[0.28em] text-dim">Issued</div>
             <div className="mt-1 flex items-center justify-end gap-1.5 font-mono text-[12.5px] text-ink">
@@ -112,6 +142,7 @@ export function AlloyPass({ position, holder, art, className }: { position: numb
               Base
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>
